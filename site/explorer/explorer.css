@@ -1,0 +1,173 @@
+/* Pulse Explorer's page: the ecosystem site's world (its headings, monochrome ground) with the app's own surfaces
+   for every product moment (Theme.swift dark glass: window #202020, content #141414, card #2C2C2C, tile white 5%,
+   border white 8%, text white 94/70/46%, radii 16/8/6; the terminal's monochrome card). */
+
+.explorer {
+  --app-window: #202020;
+  --app-content: #141414;
+  --app-card: #2c2c2c;
+  --app-tile: rgba(255, 255, 255, 0.05);
+  --app-border: rgba(255, 255, 255, 0.08);
+  --app-text: rgba(255, 255, 255, 0.94);
+  --app-text-2: rgba(255, 255, 255, 0.70);
+  --app-text-3: rgba(255, 255, 255, 0.46);
+  --app-radius-window: 16px;
+  --app-radius: 8px;
+  --app-radius-small: 6px;
+  --app-font: -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --wait: #f0a35e;
+  --loop-ms: 4200ms;
+}
+
+/* hero */
+.ex-hero { padding-top: clamp(64px, 9vw, 128px); }
+.ex-hero .hero-title { margin-bottom: clamp(32px, 4vw, 48px); }
+.ex-hero-copy { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px 64px; align-items: end; }
+.ex-hero-copy .lede { max-width: 40ch; }
+.ex-hero-copy .cta-row { justify-content: flex-end; }
+.ex-fine { grid-column: 1 / -1; font-size: 14px; color: var(--text-dim); }
+@media (max-width: 860px) {
+  .ex-hero-copy { grid-template-columns: minmax(0, 1fr); }
+  .ex-hero-copy .cta-row { justify-content: flex-start; }
+}
+
+/* the app's window, holding real screens */
+.ex-stage { margin: clamp(48px, 6vw, 80px) 0 0; }
+.ex-window {
+  position: relative; aspect-ratio: 1440 / 900; overflow: hidden;
+  border-radius: var(--app-radius-window);
+  background: var(--app-content);
+  box-shadow: 0 0 0 1px var(--app-border), 0 40px 80px -32px rgba(0, 0, 0, 0.9), 0 12px 24px -12px rgba(0, 0, 0, 0.6);
+}
+.ex-frame {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transform: scale(1.015);
+  transition: opacity 0s linear 800ms, transform 0s linear 800ms;
+}
+/* the next screen fades in over the last one, which stays put underneath until it is covered */
+.ex-frame.was-on { opacity: 1; transform: none; z-index: 1; transition: none; }
+.ex-frame.is-on { opacity: 1; transform: none; z-index: 2; transition: opacity 650ms var(--ease-out), transform 1000ms var(--ease-out); }
+
+/* the ticker under the window: what the frame shows, with the beat filling in */
+.ex-ticker ol { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.ex-ticker li { position: relative; padding-top: 14px; font-size: 14px; color: var(--text-dim); transition: color 300ms var(--ease-out); }
+.ex-ticker li span { display: block; color: var(--mid); font-weight: 600; transition: color 300ms var(--ease-out); }
+.ex-ticker li::before, .ex-ticker li::after { content: ""; position: absolute; left: 0; top: 0; height: 2px; border-radius: 1px; }
+.ex-ticker li::before { right: 0; background: var(--line); }
+.ex-ticker li::after { width: 0; background: var(--on); }
+.ex-ticker li.is-on { color: var(--mid); }
+.ex-ticker li.is-on span { color: var(--on); }
+.ex-ticker li.is-on::after { animation: ex-fill var(--loop-ms) linear forwards; }
+.ex-stage.is-paused .ex-ticker li.is-on::after { animation-play-state: paused; }
+@keyframes ex-fill { to { width: 100%; } }
+@media (max-width: 720px) {
+  .ex-ticker ol { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; }
+}
+
+/* split sections: words beside the real thing */
+.ex-split-grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr); gap: clamp(40px, 5vw, 80px); align-items: center; }
+.ex-split-flip .ex-split-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.85fr); }
+@media (max-width: 960px) {
+  .ex-split-grid, .ex-split-flip .ex-split-grid { grid-template-columns: minmax(0, 1fr); }
+  .ex-split-flip .ex-media { order: 2; }
+}
+.ex-lead { font-size: 20px; line-height: 1.5; color: var(--on); max-width: 38ch; text-wrap: pretty; }
+.ex-list { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 18px; }
+.ex-list li { max-width: 46ch; color: var(--mid); line-height: 1.55; text-wrap: pretty; }
+.ex-list strong { color: var(--on); font-weight: 600; }
+.ex-marks li { position: relative; padding-left: 36px; }
+.ex-marks .mark {
+  position: absolute; left: 0; top: 1px; width: 24px; height: 24px; display: grid; place-items: center;
+  border-radius: var(--app-radius-small); background: var(--app-tile); box-shadow: inset 0 0 0 1px var(--app-border);
+  font: 600 13px/1 var(--app-font); color: var(--app-text-2);
+}
+.ex-marks .mark-wait { color: var(--wait); }
+kbd {
+  display: inline-block; min-width: 1.6em; padding: 1px 6px; margin: 0 1px;
+  border-radius: 5px; background: var(--app-tile); box-shadow: inset 0 0 0 1px var(--app-border), 0 1px 0 rgba(0, 0, 0, 0.5);
+  font: 500 0.82em/1.5 var(--app-font); color: var(--on); text-align: center;
+}
+
+.ex-media { position: relative; min-width: 0; }
+.ex-video, .ex-shot {
+  display: block; width: 100%; height: auto; aspect-ratio: 1440 / 900;
+  border-radius: var(--app-radius-window); background: var(--app-content);
+  box-shadow: 0 0 0 1px var(--app-border), 0 32px 64px -28px rgba(0, 0, 0, 0.9);
+}
+
+/* the notification, drawn with the app's card surface; it slides in once the agent asks, in step with the video */
+.ex-toast {
+  position: absolute; right: clamp(-8px, -1vw, 0px); top: clamp(-28px, -2vw, -12px);
+  width: min(340px, 78%); display: flex; gap: 12px; align-items: flex-start;
+  padding: 12px 14px; border-radius: 14px;
+  background: rgba(44, 44, 44, 0.86); backdrop-filter: blur(22px) saturate(1.4); -webkit-backdrop-filter: blur(22px) saturate(1.4);
+  box-shadow: 0 0 0 1px var(--app-border), 0 18px 40px -16px rgba(0, 0, 0, 0.85);
+  font-family: var(--app-font);
+  opacity: 0; transform: translateY(-10px) scale(0.98); clip-path: inset(0 0 100% 0 round 14px);
+}
+.ex-toast img { border-radius: 8px; flex: none; }
+.ex-toast p { margin: 0; }
+.ex-toast-title { font-size: 13px; font-weight: 600; color: var(--app-text); }
+.ex-toast-body { margin-top: 2px !important; font-size: 13px; color: var(--app-text-2); }
+.ex-toast-where { margin-top: 4px !important; font-size: 12px; color: var(--app-text-3); }
+.ex-toast.is-on { animation: ex-toast 4.8s var(--ease-out) both; }
+@keyframes ex-toast {
+  0% { opacity: 0; transform: translateY(-10px) scale(0.98); clip-path: inset(0 0 100% 0 round 14px); }
+  12%, 82% { opacity: 1; transform: none; clip-path: inset(0 0 0 0 round 14px); }
+  100% { opacity: 0; transform: translateY(-6px); clip-path: inset(0 0 0 0 round 14px); }
+}
+@media (max-width: 960px) { .ex-toast { right: 8px; top: auto; bottom: -20px; } }
+
+/* the persistence timeline: three states, the current one lit, in turn */
+.ex-timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; position: relative; }
+.ex-timeline::before { content: ""; position: absolute; left: 12px; right: 12px; top: 11px; height: 1px; background: var(--line); }
+.ex-timeline li { position: relative; padding-top: 40px; color: var(--text-dim); transition: color 500ms var(--ease-out); }
+.ex-step-dot {
+  position: absolute; left: 4px; top: 4px; width: 15px; height: 15px; border-radius: 50%;
+  background: var(--bg); box-shadow: inset 0 0 0 1px #4a4a47; transition: box-shadow 500ms var(--ease-out), background-color 500ms var(--ease-out);
+}
+.ex-timeline li.is-on .ex-step-dot { background: var(--on); box-shadow: inset 0 0 0 1px var(--on), 0 0 0 6px rgba(242, 242, 237, 0.08); }
+.ex-step-title { font-size: 18px; font-weight: 600; color: var(--mid); transition: color 500ms var(--ease-out); }
+.ex-timeline li.is-on { color: var(--mid); }
+.ex-timeline li.is-on .ex-step-title { color: var(--on); }
+.ex-timeline p { margin: 0 0 14px; max-width: 32ch; line-height: 1.55; }
+.ex-timeline code {
+  display: inline-block; padding: 6px 10px; border-radius: var(--app-radius-small);
+  background: var(--app-content); box-shadow: inset 0 0 0 1px var(--app-border);
+  font: 12.5px/1.5 var(--mono); color: var(--app-text-2); transition: color 500ms var(--ease-out);
+}
+.ex-timeline li.is-on code { color: var(--on); }
+@media (max-width: 760px) {
+  .ex-timeline { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .ex-timeline::before { left: 11px; right: auto; top: 12px; bottom: 12px; width: 1px; height: auto; }
+  .ex-timeline li { padding: 0 0 0 40px; }
+}
+.ex-note { margin-top: 48px; max-width: 70ch; font-size: 15px; line-height: 1.6; color: var(--text-dim); }
+
+/* the tools ledger */
+.ex-ledger { margin: 0; display: grid; }
+.ex-ledger div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+.ex-ledger div:last-child { border-bottom: 1px solid var(--line); }
+.ex-ledger dt { color: var(--on); font-weight: 600; }
+.ex-ledger dd { margin: 0; color: var(--mid); line-height: 1.5; }
+@media (max-width: 520px) { .ex-ledger div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+
+/* measured */
+.ex-table { width: 100%; border-collapse: collapse; }
+.ex-table caption { caption-side: bottom; text-align: left; padding-top: 18px; font-size: 14px; color: var(--text-dim); }
+.ex-table thead th { font: 600 12px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-dim); text-align: left; padding: 0 0 14px; }
+.ex-table thead th:last-child { text-align: right; }
+.ex-table tbody th, .ex-table tbody td { padding: 18px 0; border-top: 1px solid var(--line); vertical-align: baseline; }
+.ex-table tbody tr:last-child th, .ex-table tbody tr:last-child td { border-bottom: 1px solid var(--line); }
+.ex-table tbody th { font-weight: 400; color: var(--mid); text-align: left; padding-right: 24px; }
+.ex-table tbody td { font: 500 15px/1.4 var(--mono); font-variant-numeric: tabular-nums; color: var(--on); text-align: right; white-space: nowrap; }
+.ex-table code { font: 500 0.92em var(--mono); color: var(--on); }
+@media (max-width: 620px) { .ex-table tbody td { white-space: normal; } }
+
+:focus-visible { outline: 2px solid var(--on); outline-offset: 3px; border-radius: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ex-frame, .ex-timeline li, .ex-step-dot, .ex-step-title { transition: none; }
+  .ex-ticker li.is-on::after { animation: none; width: 100%; }
+  .ex-toast { opacity: 1; transform: none; clip-path: none; animation: none !important; }
+}

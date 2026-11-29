@@ -3,25 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pulse Explorer — open any file, nothing leaves your PC</title>
-  <meta name="description" content="Pulse Explorer is a free, local-first file viewer for Windows. PDFs, Office files, spreadsheets, eBooks, code, images, audio, video and archives, opened in one window. Nothing is uploaded.">
+  <title>Pulse Explorer — your files and your agents, in one window</title>
+  <meta name="description" content="Pulse Explorer is a fast, local-first file manager for Mac and Windows with a terminal in every tab. Claude Code and other coding agents keep running when the app closes, and tell you when they need you.">
   <meta name="theme-color" content="#090909">
   <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://pulse.crestcloud.app/explorer/">
   <link rel="icon" href="/img/favicon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Pulse Explorer — open any file, nothing leaves your PC">
-  <meta property="og:description" content="A free, local-first file viewer for Windows, in the Pulse pixel style.">
-  <meta property="og:image" content="/img/explorer-app.png">
+  <meta property="og:site_name" content="Pulse">
+  <meta property="og:url" content="https://pulse.crestcloud.app/explorer/">
+  <meta property="og:title" content="Pulse Explorer — your files and your agents, in one window">
+  <meta property="og:description" content="A fast file manager for Mac and Windows with a terminal in every tab. Coding agents keep running when it closes, and tell you when they need you.">
+  <meta property="og:image" content="https://pulse.crestcloud.app/explorer/media/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pulse Explorer: a file manager window and a terminal with the PULSE welcome card.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pulse Explorer — your files and your agents, in one window">
+  <meta name="twitter:description" content="A fast file manager for Mac and Windows with a terminal in every tab. Coding agents keep running when it closes.">
+  <meta name="twitter:image" content="https://pulse.crestcloud.app/explorer/media/og.png">
+  <meta name="twitter:image:alt" content="Pulse Explorer: a file manager window and a terminal with the PULSE welcome card.">
+
   <link rel="preload" href="/fonts/GoogleSansFlex-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="media/01-folder-preview.webp" as="image" type="image/webp">
   <link rel="stylesheet" href="/style.css?v=25">
   <link rel="stylesheet" href="/subpages.css?v=15">
+  <link rel="stylesheet" href="explorer.css?v=1">
   <script type="module" src="/pages.js?v=25"></script>
   <script type="module" src="/metal.js?v=16"></script>
-  <script type="module" src="/fx.js?v=18"></script>
   <script type="module" src="/earthrise.js?v=19"></script>
-  <script type="module" src="/ascii-field.js?v=18"></script>
+  <script type="module" src="explorer.js?v=1"></script>
 </head>
-<body>
+<body class="explorer">
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="nav">
@@ -33,265 +48,236 @@
       </a>
       <nav aria-label="Sections">
         <ul class="nav-links">
-          <li><a href="#formats">Formats</a></li>
-          <li><a href="#features">Features</a></li>
-          <li><a href="#privacy">Privacy</a></li>
+          <li><a href="#terminal">Terminal</a></li>
+          <li><a href="#agents">Agents</a></li>
+          <li><a href="#tools">Tools</a></li>
+          <li><a href="#measured">Measured</a></li>
           <li><a href="#install">Install</a></li>
           <li><a href="/">Ecosystem</a></li>
         </ul>
       </nav>
-      <a class="btn btn-star btn-small" href="/downloads/PulseExplorer_1.0.0_x64-setup.exe" download>
-        <svg class="i" viewBox="0 0 7 7" aria-hidden="true"><path d="M3 0h1v4h1v-1h1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h1v1h1z"/><path d="M0 6h7v1h-7z"/></svg>
-        <span>Download</span>
+      <a class="btn btn-star btn-small" href="https://github.com/itsnothyun/Pulse-Explorer">
+        <svg class="i" viewBox="0 0 7 7" aria-hidden="true"><path d="M3 0h1v2h2v1h1v1h-1v1h-1v2h-1v-1h-1v1h-1v-2h-1v-1h-1v-1h1v-1h2z"/></svg>
+        <span>GitHub</span>
       </a>
     </div>
   </header>
 
   <main id="main">
-    <!-- hero -->
-    <section class="sub-hero" id="top" aria-labelledby="hero-title">
+    <!-- hero: the real app, cycling through what it does -->
+    <section class="ex-hero" id="top" aria-labelledby="hero-title">
       <div class="wrap">
-        <p class="eyebrow" aria-hidden="true"><span class="scan" aria-hidden="true"><i></i><i></i><i></i></span><span class="px px-eye" data-pixel="PULSE EXPLORER · FOR WINDOWS"></span></p>
         <h1 id="hero-title" class="hero-title">
-          <span class="sr">Open anything. Upload nothing.</span>
-          <span class="px px-hero" data-pixel="OPEN ANYTHING.|UPLOAD NOTHING." data-assemble aria-hidden="true"></span>
+          <span class="sr">Your files. Your agents.</span>
+          <span class="px px-hero" data-pixel="YOUR FILES.|YOUR AGENTS." data-assemble aria-hidden="true"></span>
         </h1>
-        <div class="hero-copy">
-          <p class="lede">One window for PDFs, Office files, spreadsheets, eBooks, code, images, audio, video and archives. Every file opens on your own PC, and stays there.</p>
+        <div class="ex-hero-copy">
+          <p class="lede">A fast file manager for Mac and Windows with a terminal in every tab. Claude Code and the other coding agents keep running when it closes, and tell you when they need you.</p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="/downloads/PulseExplorer_1.0.0_x64-setup.exe" download>
+            <a class="btn btn-primary" href="#install">
               <svg class="i" viewBox="0 0 7 7" aria-hidden="true"><path d="M3 0h1v4h1v-1h1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h1v1h1z"/><path d="M0 6h7v1h-7z"/></svg>
-              <span>Download for Windows</span><small class="dl-size">3.4 MB</small>
+              <span>Get Pulse Explorer</span>
             </a>
-            <a class="btn btn-ghost" href="#features"><span>See what it does</span></a>
+            <a class="btn btn-ghost" href="https://github.com/itsnothyun/Pulse-Explorer"><span>Source on GitHub</span></a>
           </div>
-          <p class="meta">Free · Windows 10 &amp; 11 · x64 · version 1.0.0 · installs for your account, no admin needed</p>
+          <p class="ex-fine">Free and open source · macOS 26 and Windows 10/11 · no account, nothing uploaded</p>
         </div>
       </div>
 
-      <figure class="app-shot wrap-wide">
-        <div class="app-frame">
-          <span class="sweep" aria-hidden="true"></span>
-          <img src="/img/explorer-app.png" width="1440" height="920" alt="Pulse Explorer's workspace: a sidebar of collections and recent files beside an open document.">
-        </div>
-        <figcaption>The workspace, with its sample gallery open.</figcaption>
-      </figure>
+      <div class="wrap-wide">
+        <figure class="ex-stage" data-loop aria-label="Pulse Explorer, cycling through its views">
+          <div class="ex-window">
+            <img class="ex-frame is-on" src="media/01-folder-preview.webp" width="1440" height="900" alt="A folder of pictures with the preview pane open on one of them, its size, dates and dimensions listed beside it.">
+            <img class="ex-frame" src="media/02-tiles.webp" width="1440" height="900" alt="The same folder as tiles: thumbnails of each picture." loading="lazy">
+            <img class="ex-frame" src="media/03-terminal-welcome.webp" width="1440" height="900" alt="A terminal tab opened on the project: the PULSE welcome card with the folder's git branch, changed files and npm scripts, and the box prompt under it." loading="lazy">
+            <img class="ex-frame" src="media/07-agents-panel.webp" width="1440" height="900" alt="An agent waiting in a terminal tab, its tab marked with a half circle, and the Agents panel listing it as waiting for you." loading="lazy">
+          </div>
+          <figcaption class="ex-ticker" aria-hidden="true">
+            <ol>
+              <li class="is-on"><span>Browse</span> list, preview, git state</li>
+              <li><span>See</span> tiles of every picture</li>
+              <li><span>Open a terminal</span> on the folder</li>
+              <li><span>Know</span> which agent waits for you</li>
+            </ol>
+          </figcaption>
+        </figure>
+      </div>
     </section>
 
-    <!-- formats -->
-    <section class="section" id="formats" aria-labelledby="formats-title">
+    <!-- the terminal -->
+    <section class="section ex-split" id="terminal" aria-labelledby="terminal-title">
       <div class="wrap">
-        <p class="eyebrow" aria-hidden="true"><span class="scan" aria-hidden="true"><i></i><i></i><i></i></span><span class="px px-eye" data-pixel="FORMATS"></span></p>
-        <h2 id="formats-title" class="h2">
-          <span class="sr">Fifty-odd file types. Zero plugins.</span>
-          <span class="px px-h2" data-pixel="FIFTY-ODD FILE TYPES.|ZERO PLUGINS." aria-hidden="true"></span>
+        <h2 id="terminal-title" class="h2">
+          <span class="sr">A terminal in every tab.</span>
+          <span class="px px-h2" data-pixel="A TERMINAL|IN EVERY TAB." aria-hidden="true"></span>
         </h2>
-        <p class="intro">Every format below opens offline, inside the app. Nothing to install alongside it, and no account.</p>
-
-        <ul class="format-grid">
-          <li>
-            <span class="px px-key" data-pixel="PDF" aria-hidden="true"></span>
-            <h3>PDF</h3>
-            <p>Continuous, single or facing pages, an outline, text search with highlights, and password-protected files.</p>
-            <p class="ext">.pdf</p>
-          </li>
-          <li>
-            <span class="px px-key" data-pixel="DOC" aria-hidden="true"></span>
-            <h3>Documents</h3>
-            <p>Headings, tables, lists and inline images, in a reading view or a print view.</p>
-            <p class="ext">.docx .rtf .md .html .txt .log</p>
-          </li>
-          <li>
-            <span class="px px-key" data-pixel="XLS" aria-hidden="true"></span>
-            <h3>Spreadsheets</h3>
-            <p>Sheet tabs, frozen headers, sorting, filtering and a formula bar. Macros never run.</p>
-            <p class="ext">.xlsx .xls .xlsm .ods .csv .tsv</p>
-          </li>
-          <li>
-            <span class="px px-key" data-pixel="PPT" aria-hidden="true"></span>
-            <h3>Presentations</h3>
-            <p>Slides with their shapes and images, a sorter, speaker notes and a full-screen show.</p>
-            <p class="ext">.pptx .ppsx</p>
-          </li>
-          <li>
-            <span class="px px-key" data-pixel="BOOK" aria-hidden="true"></span>
-            <h3>eBooks</h3>
-            <p>A chapter list, type controls, light, sepia and dark pages, and your place kept.</p>
-            <p class="ext">.epub .fb2</p>
-          </li>
-          <li>
-            <span class="px px-key" data-pixel="{ }" aria-hidden="true"></span>
-            <h3>Code and config</h3>
-            <p>Syntax colour, line numbers, folding, and a tree for JSON, YAML and XML. Values in .env files are masked.</p>
-            <p class="ext">.ts .js .py .rs .go .java .c .sql .json .yaml .toml .xml .env .sh .css</p>
-          </li>
-          <li>
-            <span class="px px-key" data-pixel="IMG" aria-hidden="true"></span>
-            <h3>Images</h3>
-            <p>Pan, zoom and rotate, a transparency grid, EXIF details, and SVG with its scripts stripped.</p>
-            <p class="ext">.png .jpg .webp .gif .bmp .avif .svg .tif .ico</p>
-          </li>
-          <li>
-            <span class="px px-key" data-pixel="A/V" aria-hidden="true"></span>
-            <h3>Audio and video</h3>
-            <p>A waveform, timecodes and speeds from 0.5× to 2×, for every codec Windows can play.</p>
-            <p class="ext">.mp4 .webm .mov .mp3 .wav .flac .ogg .aac .m4a</p>
-          </li>
-          <li>
-            <span class="px px-key" data-pixel="ZIP" aria-hidden="true"></span>
-            <h3>Archives</h3>
-            <p>Browse the folders inside and open any file in them without extracting a thing.</p>
-            <p class="ext">.zip .tar .gz .tgz</p>
-          </li>
-          <li>
-            <span class="px px-key" data-pixel="HEX" aria-hidden="true"></span>
-            <h3>Anything else</h3>
-            <p>Unknown or damaged files open in a hex and ASCII inspector, so you can still see what's inside.</p>
-            <p class="ext">any file</p>
-          </li>
-        </ul>
-        <p class="fine">Legacy .doc and .ppt, .odp, iWork files, .7z and .rar show what they are and their details, but not a full preview yet.</p>
+        <div class="ex-split-grid">
+          <div class="ex-copy">
+            <p class="ex-lead">Press <kbd>⌃`</kbd> or right-click a folder and choose <em>Open in Terminal</em>. The tab opens on that folder, with what you need to start.</p>
+            <ul class="ex-list">
+              <li><strong>The welcome card.</strong> The folder, its git branch and changes, and the project's own scripts, with a pulse line drawing itself in.</li>
+              <li><strong>A prompt that reads like the card.</strong> The folder and branch in the edge of a box, the cursor inside it.</li>
+              <li><strong>Splits and paths.</strong> <kbd>⌘D</kbd> splits the tab. <kbd>⌘</kbd>-click a path in the output to open it, line number and all.</li>
+            </ul>
+          </div>
+          <div class="ex-media">
+            <video class="ex-video" src="media/terminal-open.mp4" poster="media/terminal-open-poster.webp" width="1440" height="900" muted loop playsinline preload="none" data-autoplay aria-label="Recorded in the app: a folder, then a new terminal tab opening on it with the PULSE welcome card."></video>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- features -->
-    <section class="section" id="features" aria-labelledby="features-title">
+    <!-- agents -->
+    <section class="section ex-split ex-split-flip" id="agents" aria-labelledby="agents-title">
       <div class="wrap">
-        <p class="eyebrow" aria-hidden="true"><span class="scan" aria-hidden="true"><i></i><i></i><i></i></span><span class="px px-eye" data-pixel="FEATURES"></span></p>
-        <h2 id="features-title" class="h2">
-          <span class="sr">Built into Windows.</span>
-          <span class="px px-h2" data-pixel="BUILT INTO|WINDOWS." aria-hidden="true"></span>
+        <h2 id="agents-title" class="h2">
+          <span class="sr">Know when an agent needs you.</span>
+          <span class="px px-h2" data-pixel="KNOW WHEN AN|AGENT NEEDS YOU." aria-hidden="true"></span>
         </h2>
-        <p class="intro">Pulse Explorer sits in File Explorer's "Open with" menu and works the way the rest of Windows does.</p>
-
-        <div class="feature-rows">
-          <article class="feature">
-            <span class="px px-num" data-pixel="01" aria-hidden="true"></span>
-            <div>
-              <h3>Quick View, right where you clicked.</h3>
-              <p>Double-click a file in File Explorer and a small preview opens beside that window. Press Esc to close it, or send it to the full workspace when you want to stay a while. Prefer tabs? Switch it in Settings.</p>
+        <div class="ex-split-grid">
+          <div class="ex-media">
+            <video class="ex-video" src="media/agent.mp4" poster="media/agent-poster.webp" width="1440" height="900" muted loop playsinline preload="none" data-autoplay aria-label="Recorded in the app: an agent works, its tab marked with a dotted circle, then stops to ask and its tab turns to a half circle."></video>
+            <div class="ex-toast" aria-hidden="true">
+              <img src="/img/icon.png" width="32" height="32" alt="">
+              <div>
+                <p class="ex-toast-title">Claude Code is waiting for you</p>
+                <p class="ex-toast-body">Create src/api/albums.ts (42 lines)?</p>
+                <p class="ex-toast-where">Northwind · feature/shared-albums</p>
+              </div>
             </div>
-          </article>
-          <article class="feature">
-            <span class="px px-num" data-pixel="02" aria-hidden="true"></span>
-            <div>
-              <h3>Your recent files, already there.</h3>
-              <p>The home screen lists what you opened lately in Windows, filtered to the types it can show and to files that still exist. No importing first.</p>
-            </div>
-          </article>
-          <article class="feature">
-            <span class="px px-num" data-pixel="03" aria-hidden="true"></span>
-            <div>
-              <h3>Collections, notes and history.</h3>
-              <p>Group files into collections, keep notes beside them, and pick up where you left off. All of it is stored in the app on your PC, and one click in Settings clears it.</p>
-            </div>
-          </article>
-          <article class="feature">
-            <span class="px px-num" data-pixel="04" aria-hidden="true"></span>
-            <div>
-              <h3>One keystroke to anything.</h3>
-              <p>Press Ctrl+K and the command palette searches files, places and actions as you type. From Quick View, one click shows the file in File Explorer or opens it in another app.</p>
-            </div>
-          </article>
-          <article class="feature">
-            <span class="px px-num" data-pixel="05" aria-hidden="true"></span>
-            <div>
-              <h3>Set it as your default viewer.</h3>
-              <p>The installer registers every supported type with its own pixel file icon. Pick Pulse Explorer in Windows Settings for the types you want, and it opens them from then on.</p>
-            </div>
-          </article>
-          <article class="feature">
-            <span class="px px-num" data-pixel="06" aria-hidden="true"></span>
-            <div>
-              <h3>The Pulse look, all the way down.</h3>
-              <p>Monochrome, a pixel font, quiet scanlines and motion that stops when Windows asks for reduced motion. Small, fast, and dark-first.</p>
-            </div>
-          </article>
+          </div>
+          <div class="ex-copy">
+            <p class="ex-lead">Start Claude Code, Codex, Gemini or Antigravity in a tab and Pulse keeps an eye on it while you work elsewhere.</p>
+            <ul class="ex-list ex-marks">
+              <li><span class="mark" aria-hidden="true">◌</span><strong>Working.</strong> The tab says so while the agent writes.</li>
+              <li><span class="mark mark-wait" aria-hidden="true">◐</span><strong>Waiting for you.</strong> It went quiet or rang: a notification with the question it stopped on, the tab marked, a count in the menu bar.</li>
+              <li><span class="mark" aria-hidden="true">✓</span><strong>Done.</strong> Finished runs and how long they took, in the Agents panel (<kbd>⌥⌘A</kbd>).</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- privacy -->
-    <section class="section privacy" id="privacy" aria-labelledby="privacy-title">
-      <div class="wrap privacy-grid">
-        <div>
-          <p class="eyebrow" aria-hidden="true"><span class="scan" aria-hidden="true"><i></i><i></i><i></i></span><span class="px px-eye" data-pixel="PRIVACY"></span></p>
-          <h2 id="privacy-title" class="h2">
-            <span class="sr">Your files stay yours.</span>
-            <span class="px px-h2" data-pixel="YOUR FILES|STAY YOURS." aria-hidden="true"></span>
-          </h2>
-          <p class="intro">There's no account and no cloud. Pulse Explorer reads a file from your disk, draws it, and that's all.</p>
+    <!-- persistence -->
+    <section class="section" id="persist" aria-labelledby="persist-title">
+      <div class="wrap">
+        <h2 id="persist-title" class="h2">
+          <span class="sr">Close it. Nothing stops.</span>
+          <span class="px px-h2" data-pixel="CLOSE IT.|NOTHING STOPS." aria-hidden="true"></span>
+        </h2>
+        <ol class="ex-timeline" data-loop-steps aria-label="What happens to a terminal when Pulse closes">
+          <li class="is-on">
+            <span class="ex-step-dot" aria-hidden="true"></span>
+            <p class="ex-step-title">Working</p>
+            <p>An agent runs in a terminal tab.</p>
+            <code>◌ Claude Code — Northwind</code>
+          </li>
+          <li>
+            <span class="ex-step-dot" aria-hidden="true"></span>
+            <p class="ex-step-title">Pulse closes</p>
+            <p>You quit it, close the window, or it crashes. The shell and the agent keep going.</p>
+            <code>session kept · agent still running</code>
+          </li>
+          <li>
+            <span class="ex-step-dot" aria-hidden="true"></span>
+            <p class="ex-step-title">Back where it was</p>
+            <p>Open Pulse again: the tab comes back on its own, output and all.</p>
+            <code>◐ Claude Code — Northwind</code>
+          </li>
+        </ol>
+        <p class="ex-note">On the Mac each terminal runs in a tmux session of Pulse's own; on Windows, in a small session host. Closing a tab ends its terminal; nothing else does.</p>
+      </div>
+    </section>
+
+    <!-- tools -->
+    <section class="section ex-split" id="tools" aria-labelledby="tools-title">
+      <div class="wrap">
+        <h2 id="tools-title" class="h2">
+          <span class="sr">The file manager, finished.</span>
+          <span class="px px-h2" data-pixel="THE FILE MANAGER,|FINISHED." aria-hidden="true"></span>
+        </h2>
+        <div class="ex-split-grid">
+          <dl class="ex-ledger">
+            <div><dt>Copy text</dt><dd>from a screenshot or a photo, read on your machine.</dd></div>
+            <div><dt>Paste as file</dt><dd>a copied picture becomes a PNG, a link a shortcut, text a file.</dd></div>
+            <div><dt>Image tools</dt><dd>convert, resize, compress for email, without another app.</dd></div>
+            <div><dt>Run script</dt><dd>npm, make, just and composer scripts, from the folder's menu.</dd></div>
+            <div><dt>Folder notes</dt><dd>a note that travels with the folder.</dd></div>
+            <div><dt>Changed today</dt><dd>everything touched today, under any folder.</dd></div>
+            <div><dt>What's taking space</dt><dd>duplicates and big files left unopened, to the Trash with undo.</dd></div>
+            <div><dt>Live everywhere</dt><dd>lists follow changes on disk; no refreshing.</dd></div>
+            <div><dt>Tabs your way</dt><dd>rename them, split them, open the web in them.</dd></div>
+          </dl>
+          <div class="ex-media">
+            <img class="ex-shot" src="media/05-menu.webp" width="1440" height="900" alt="The right-click menu on a picture: Copy text, Image tools, Git, Compress, Tags and more." loading="lazy">
+          </div>
         </div>
-        <ul class="guard-list">
-          <li><b>Nothing is uploaded.</b> Every viewer runs inside the app, offline.</li>
-          <li><b>It checks what a file really is.</b> Types are read from the file's own bytes, not trusted from its name.</li>
-          <li><b>Scripts are stripped.</b> SVG, HTML, Markdown, eBooks and Word files are cleaned before they're shown.</li>
-          <li><b>Macros never run.</b> Office macros are ignored, not executed.</li>
-          <li><b>Archives are fenced.</b> Zip bombs and paths that climb out of the archive are blocked.</li>
-          <li><b>Secrets stay masked.</b> Values in .env files are hidden until you choose to reveal them.</li>
-          <li><b>Least privilege.</b> The app can open and read files you pick, and nothing more.</li>
-        </ul>
+      </div>
+    </section>
+
+    <!-- measured -->
+    <section class="section" id="measured" aria-labelledby="measured-title">
+      <div class="wrap">
+        <h2 id="measured-title" class="h2">
+          <span class="sr">Measured, not promised.</span>
+          <span class="px px-h2" data-pixel="MEASURED,|NOT PROMISED." aria-hidden="true"></span>
+        </h2>
+        <table class="ex-table">
+          <caption>Measured in the app on a MacBook Pro (M1 Pro, 16 GB), November 2026.</caption>
+          <thead><tr><th scope="col">What</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Your home folder, listed</th><td>87 ms</td></tr>
+            <tr><th scope="row">A folder of 50,300 files, listed</th><td>0.77 s · 108 MB</td></tr>
+            <tr><th scope="row">Arrowing through a home folder with the preview open, peak CPU</th><td>351% → 128%</td></tr>
+            <tr><th scope="row">Permission prompts from just passing over folders</th><td>5 → 0</td></tr>
+            <tr><th scope="row">Four terminals printing 100,000 lines each, through the session host</th><td>10.3 s, every line in order</td></tr>
+            <tr><th scope="row">A terminal after the app is killed (<code>kill -9</code>)</th><td>still running, back as a tab</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
     <!-- install -->
     <section class="section install" id="install" aria-labelledby="install-title">
       <div class="wrap">
-        <p class="eyebrow" aria-hidden="true"><span class="scan" aria-hidden="true"><i></i><i></i><i></i></span><span class="px px-eye" data-pixel="INSTALL"></span></p>
         <h2 id="install-title" class="h2">
-          <span class="sr">Install in a minute.</span>
-          <span class="px px-h2" data-pixel="INSTALL IN|A MINUTE." aria-hidden="true"></span>
+          <span class="sr">Install.</span>
+          <span class="px px-h2" data-pixel="INSTALL." aria-hidden="true"></span>
         </h2>
         <div class="install-grid">
-          <article class="install-col" aria-labelledby="inst-win">
-            <h3 id="inst-win">Windows</h3>
-            <p class="req">Windows 10 or 11 · x64 · 3.4 MB</p>
-            <ol class="steps">
-              <li>Download the installer.
-                <a class="btn btn-primary btn-dl" href="/downloads/PulseExplorer_1.0.0_x64-setup.exe" download>
-                  <svg class="i" viewBox="0 0 7 7" aria-hidden="true"><path d="M3 0h1v4h1v-1h1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h1v1h1z"/><path d="M0 6h7v1h-7z"/></svg>
-                  <span>Pulse Explorer 1.0.0</span><small>.exe</small>
-                </a>
-              </li>
-              <li>The installer isn't code-signed yet, so SmartScreen may warn you. Choose <b>More info</b>, then <b>Run anyway</b>.</li>
-              <li>It installs for your account only, so it doesn't ask for admin rights.</li>
-              <li>Optional: in Pulse Explorer, open <b>Settings → Default app</b> to make it the viewer for the types you choose.</li>
-            </ol>
-          </article>
-          <article class="install-col" aria-labelledby="inst-check">
-            <h3 id="inst-check">Check the download</h3>
-            <p class="req">Compare the installer's SHA-256 with this one</p>
-            <ol class="steps">
-              <li>In PowerShell, in your Downloads folder:
-                <div class="cmd">
-                  <code id="cmd-hash">Get-FileHash .\PulseExplorer_1.0.0_x64-setup.exe</code>
-                  <button type="button" class="copy" data-copy="cmd-hash"><span>Copy</span></button>
-                </div>
-              </li>
-              <li>It should print:
-                <div class="cmd"><code id="sha">AED4FC0404B4032EE4D157B5F2E3BC91CD46CF24E0598DFBF09A8061B09E9401</code><button type="button" class="copy" data-copy="sha"><span>Copy</span></button></div>
-              </li>
-            </ol>
-            <p class="fine">macOS and Linux versions aren't out yet. The <a href="/">ecosystem page</a> lists everything that is.</p>
-          </article>
+          <div class="install-col">
+            <h3>Windows 10 and 11</h3>
+            <p>The installer puts Pulse Explorer in your user folder; no administrator needed. SmartScreen may ask once: the app is not code-signed yet.</p>
+            <a class="btn btn-primary btn-dl" href="/downloads/PulseExplorer_1.0.0_x64-setup.exe" download>
+              <svg class="i" viewBox="0 0 7 7" aria-hidden="true"><path d="M3 0h1v4h1v-1h1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h1v1h1z"/><path d="M0 6h7v1h-7z"/></svg>
+              <span>Download for Windows</span>
+            </a>
+          </div>
+          <div class="install-col">
+            <h3>macOS 26</h3>
+            <p>Build it from source: the script builds the app and puts it in Applications. <a href="https://github.com/itsnothyun/Pulse-Explorer">The repository</a> has the details.</p>
+            <div class="cmd">
+              <code id="mac-install">git clone https://github.com/itsnothyun/Pulse-Explorer
+cd Pulse-Explorer &amp;&amp; pnpm install
+bash apps/desktop/src-tauri/scripts/install-mac.sh</code>
+              <button class="copy" type="button" data-copy="mac-install"><span>Copy</span></button>
+            </div>
+          </div>
         </div>
+        <p class="ex-note" id="privacy">Local first: no account, no telemetry. Text in pictures is read by the system's own OCR, on your machine. Terminals and agents run on your machine too.</p>
       </div>
     </section>
 
-    <!-- close -->
     <section class="close" aria-labelledby="close-title">
       <div class="wrap close-inner">
         <span class="scan scan-big" aria-hidden="true"><i></i><i></i><i></i></span>
         <h2 id="close-title" class="h2">
-          <span class="sr">One window for every file.</span>
-          <span class="px px-close" data-pixel="ONE WINDOW|FOR EVERY FILE." aria-hidden="true"></span>
+          <span class="sr">One window for your work.</span>
+          <span class="px px-close" data-pixel="ONE WINDOW|FOR YOUR WORK." aria-hidden="true"></span>
         </h2>
-        <p>Free, for Windows 10 and 11.</p>
+        <p>Free and open source, for Mac and Windows.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="/downloads/PulseExplorer_1.0.0_x64-setup.exe" download>
-            <svg class="i" viewBox="0 0 7 7" aria-hidden="true"><path d="M3 0h1v4h1v-1h1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h1v1h1z"/><path d="M0 6h7v1h-7z"/></svg>
-            <span>Download for Windows</span>
-          </a>
+          <a class="btn btn-primary" href="#install"><span>Get Pulse Explorer</span></a>
           <a class="btn btn-ghost" href="/"><span>The Pulse ecosystem</span></a>
         </div>
       </div>
@@ -304,9 +290,9 @@
       <ul>
         <li><a href="/pulse/">Pulse</a></li>
         <li><a href="/">Ecosystem</a></li>
-        <li><a href="#install">Download</a></li>
+        <li><a href="#install">Install</a></li>
       </ul>
-      <p class="fine">Not affiliated with Microsoft. Windows and File Explorer are trademarks of Microsoft.</p>
+      <p class="fine">Screens are the real app on demo files. Not affiliated with Apple, Microsoft or Anthropic; their names belong to them.</p>
     </div>
   </footer>
 </body>
